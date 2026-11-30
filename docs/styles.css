@@ -757,7 +757,7 @@ tbody td {
   cursor: pointer;
   text-align: left;
   font-size: 0.84rem;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .compat-link:hover {
@@ -1011,13 +1011,24 @@ tbody td {
     padding: 0.8rem;
   }
 
+  .compat-item {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.45rem;
+  }
+
   .compat-item > div {
+    flex: none !important;
     min-width: 0 !important;
+    width: 100%;
   }
 
   .compat-vals {
     white-space: normal !important;
     text-align: left !important;
+    align-self: stretch !important;
+    padding-top: 0.35rem;
+    border-top: 1px dashed #e2e8f0;
   }
 
   .tsp-breakdown {
