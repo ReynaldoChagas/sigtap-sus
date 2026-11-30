@@ -769,6 +769,35 @@ tbody td {
   color: var(--muted);
 }
 
+.compat-opme-box {
+  margin-top: 0.9rem;
+  padding: 0.75rem 0.85rem;
+  background: #f5f3ff;
+  border: 1px solid #ddd6fe;
+  border-radius: 9px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.compat-opme-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.55rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid #e9d5ff;
+}
+
+.compat-opme-box .compat-group:last-child {
+  margin-bottom: 0;
+}
+
+.badge-opme {
+  background: #ede9fe;
+  color: #5b21b6;
+}
+
 .cbo-filter-input {
   width: 100%;
   padding: 0.45rem 0.65rem;
