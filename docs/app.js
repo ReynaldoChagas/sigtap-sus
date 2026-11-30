@@ -737,6 +737,24 @@ function renderCompatItemHtml(item) {
   `;
 }
 
+function renderCompatGroups(list) {
+  return COMPAT_GROUPS.map((grp) => {
+    const groupItems = list.filter((i) => i.tipo === grp.tipo);
+    if (groupItems.length === 0) return "";
+    const listHtml = groupItems.map(renderCompatItemHtml).join("");
+
+    return `
+      <div class="compat-group">
+        <div class="compat-group-title">
+          <span class="badge ${grp.cls}">${escapeHtml(grp.label)}</span>
+          <span class="compat-meta">(${groupItems.length})</span>
+        </div>
+        <ul class="compat-list">${listHtml}</ul>
+      </div>
+    `;
+  }).join("");
+}
+
 function renderCompatSection(items, proc) {
   if (!items || items.length === 0) {
     return '<span class="proc-sub">Nenhuma regra de compatibilidade vinculada a este procedimento como principal.</span>';
@@ -785,25 +803,23 @@ function renderCompatSection(items, proc) {
     }
   }
 
-  const groupsHtml = COMPAT_GROUPS.map((grp) => {
-    const groupItems = filteredItems.filter((i) => i.tipo === grp.tipo);
-    if (groupItems.length === 0) return "";
-    const listHtml = groupItems
-      .map(renderCompatItemHtml)
-      .join("");
+  const nonOpmeItems = filteredItems.filter((i) => !i.codigo.startsWith("07"));
+  const opmeItems = filteredItems.filter((i) => i.codigo.startsWith("07"));
 
-    return `
-      <div class="compat-group">
-        <div class="compat-group-title">
-          <span class="badge ${grp.cls}">${escapeHtml(grp.label)}</span>
-          <span class="compat-meta">(${groupItems.length})</span>
+  const nonOpmeHtml = renderCompatGroups(nonOpmeItems);
+  const opmeHtml = opmeItems.length
+    ? `
+      <div class="compat-opme-box">
+        <div class="compat-opme-header">
+          <span class="badge badge-opme">OPME — Órteses, Próteses e Materiais Especiais</span>
+          <span class="compat-meta">(${opmeItems.length})</span>
         </div>
-        <ul class="compat-list">${listHtml}</ul>
+        ${renderCompatGroups(opmeItems)}
       </div>
-    `;
-  }).join("");
+    `
+    : "";
 
-  return ociAlert + ociConsultasHtml + groupsHtml;
+  return ociAlert + ociConsultasHtml + nonOpmeHtml + opmeHtml;
 }
 
 function getTspDefasadoInfo(proc) {
