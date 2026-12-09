@@ -641,6 +641,7 @@ def build_datasets(
             for (g, s, f), v in sorted(forma_map.items())
         ],
         "registros": sorted(registro_map.values()),
+        "financiamentos": sorted(v for v in fin_map.values() if v),
     }
 
     (out_dir / "procedimentos.json").write_text(
