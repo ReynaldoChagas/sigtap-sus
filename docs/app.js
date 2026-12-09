@@ -37,6 +37,7 @@ const els = {
   complexityFilter: document.getElementById("complexity-filter"),
   sexFilter: document.getElementById("sex-filter"),
   registroFilter: document.getElementById("registro-filter"),
+  financiamentoFilter: document.getElementById("financiamento-filter"),
   cboFilter: document.getElementById("cbo-filter"),
   cboOptions: document.getElementById("cbo-options"),
   cidFilter: document.getElementById("cid-filter"),
@@ -175,6 +176,7 @@ function applyFilters() {
   const complexidade = els.complexityFilter.value;
   const sexo = els.sexFilter.value;
   const registro = els.registroFilter.value;
+  const financiamento = els.financiamentoFilter.value;
   const rawCbo = els.cboFilter.value.trim();
   const rawCid = els.cidFilter.value.trim();
   const onlyPaid = els.paidOnly.checked;
@@ -190,6 +192,7 @@ function applyFilters() {
     complexidade,
     sexo,
     registro,
+    financiamento,
     rawCbo,
     rawCid,
     onlyPaid,
@@ -254,6 +257,7 @@ function applyFilters() {
     if (complexidade && p.complexidade_cod !== complexidade) return false;
     if (sexo && p.sexo_cod !== sexo) return false;
     if (registro && !p.registros.includes(registro)) return false;
+    if (financiamento && p.financiamento !== financiamento) return false;
     if (onlyPaid && p.vl_sa <= 0 && p.vl_sh <= 0 && p.vl_sp <= 0) return false;
     if (onlyObrig && !(p.qt_obrig > 0)) return false;
     if (onlyServ && !(p.qt_servicos > 0)) return false;
@@ -1204,6 +1208,7 @@ function setupEvents() {
     els.complexityFilter,
     els.sexFilter,
     els.registroFilter,
+    els.financiamentoFilter,
     els.paidOnly,
     els.obrigOnly,
     els.servOnly,
@@ -1268,6 +1273,7 @@ function setupEvents() {
     els.complexityFilter.value = "";
     els.sexFilter.value = "";
     els.registroFilter.value = "";
+    els.financiamentoFilter.value = "";
     els.cboFilter.value = "";
     els.cidFilter.value = "";
     els.paidOnly.checked = false;
@@ -1387,6 +1393,19 @@ async function init() {
       opt.value = r;
       opt.textContent = r;
       els.registroFilter.appendChild(opt);
+    }
+
+    const financiamentos =
+      Array.isArray(meta.financiamentos) && meta.financiamentos.length > 0
+        ? meta.financiamentos
+        : Array.from(
+            new Set(procs.map((p) => p.financiamento).filter(Boolean))
+          ).sort((a, b) => a.localeCompare(b, "pt-BR"));
+    for (const f of financiamentos) {
+      const opt = document.createElement("option");
+      opt.value = f;
+      opt.textContent = f;
+      els.financiamentoFilter.appendChild(opt);
     }
 
     allProcedures = procs.map((p) => ({
