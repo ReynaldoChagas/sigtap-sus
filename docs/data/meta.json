@@ -1,12 +1,12 @@
 {
   "competencia": "202611",
   "competencia_formatada": "11/2026",
-  "arquivo_origem": "TabelaUnificada_202611_v2612211309.zip",
+  "arquivo_origem": "TabelaUnificada_202611_v2612231724.zip",
   "versao": "1.1",
   "total_procedimentos": 5068,
   "tsp_referencia": "Junho/2026",
   "total_com_tsp": 2296,
-  "atualizado_em": "2026-12-23T14:32:09Z",
+  "atualizado_em": "2026-12-24T14:33:10Z",
   "grupos": [
     {
       "codigo": "01",
@@ -1305,7 +1305,7 @@
       "subgrupo_cod": "0304",
       "codigo": "030405",
       "forma_codigo": "05",
-      "nome": "Quimioterapia adjuvante (profilática) - adulto"
+      "nome": "Quimioterapia adjuvante (profilática)"
     },
     {
       "grupo_cod": "03",
